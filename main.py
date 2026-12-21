@@ -3,8 +3,7 @@ import datetime as dt
 import random
 import smtplib
 ##################### Extra Hard Starting Project ######################
-MY_EMAIL = os.environ.get("MY_EMAIL")
-MY_PASSWORD = os.environ.get("MY_PASSWORD")
+
 # 1. Update the birthdays.csv ✅
 
 # 2. Check if today matches a birthday in the birthdays.csv
@@ -29,10 +28,10 @@ for detail in birthday_list:
         # 4. Send the letter generated in step 3 to that person's email address.
         with smtplib.SMTP("smtp.gmail.com") as connection:
             connection.starttls()
-            connection.login(user=my_email, password=my_password)
-            connection.sendmail(from_addr=my_email,
+            connection.login(user=MY_EMAIL, password=MY_PASSWORD)
+            connection.sendmail(from_addr=MY_EMAIL,
                                 to_addrs=f"{detail['email']}",
-                                msg=f"Subject:Happy Birthday\n\n{edited_letter}"
+                                msg=f"Subject:Happy Birthday\n\n{letter}"
             )
 
 
