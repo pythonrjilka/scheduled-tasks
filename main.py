@@ -1,10 +1,11 @@
+import os
 import pandas as pd
 import datetime as dt
 import random
 import smtplib
 ##################### Extra Hard Starting Project ######################
-MY_EMAIL = "pythonrjilka@gmail.com"
-MY_PASSWORD = "wihbbmhuezkdqsvt"
+MY_EMAIL = os.environ.get("MY_EMAIL")
+MY_PASSWORD = os.environ.get("MY_PASSWORD")
 # 1. Update the birthdays.csv ✅
 
 # 2. Check if today matches a birthday in the birthdays.csv
