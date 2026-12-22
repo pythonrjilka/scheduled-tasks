@@ -1,11 +1,10 @@
-import os
 import pandas as pd
 import datetime as dt
 import random
 import smtplib
 ##################### Extra Hard Starting Project ######################
-MY_EMAIL = os.environ.get("MY_EMAIL")
-MY_PASSWORD = os.environ.get("MY_PASSWORD")
+MY_EMAIL = "pythonrjilka@gmail.com"
+MY_PASSWORD = "wihbbmhuezkdqsvt"
 # 1. Update the birthdays.csv ✅
 
 # 2. Check if today matches a birthday in the birthdays.csv
@@ -16,7 +15,6 @@ day = now.day
 
 birthday_data = pd.read_csv('birthdays.csv')
 birthday_list = birthday_data.to_dict(orient="records")
-print(birthday_list)
 
 for detail in birthday_list:
     if detail["month"] == month and detail["day"] == day:
@@ -26,13 +24,14 @@ for detail in birthday_list:
         with open(f"{letter_filename_template}{random.randint(1,3)}.txt") as letter_file:
             letter = letter_file.read()
             letter = letter.replace("[NAME]", detail["name"])
-            print(letter)
+
         # 4. Send the letter generated in step 3 to that person's email address.
-        with smtplib.SMTP("smtp.gmail.com") as connection:
+        with smtplib.SMTP("smtp.gmail.com", 587) as connection:
+            print(letter)
             connection.starttls()
             connection.login(user=MY_EMAIL, password=MY_PASSWORD)
             connection.sendmail(from_addr=MY_EMAIL,
-                                to_addrs=f"{detail['email']}",
+                                to_addrs=f"{detail["email"]}",
                                 msg=f"Subject:Happy Birthday\n\n{letter}"
             )
 
